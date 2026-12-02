@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import CategorySection from '@/components/home/CategorySection.astro';
+import { categories } from '@/data/categories';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { sortedArticles } from '@/data/articles';
+import { url } from '@/lib/url';
+import { siteConfig } from '@/config/site.config';
+import UpdateInfo from '@/components/info/UpdateInfo.astro';
+
+const featured = sortedArticles.filter((a) => a.featured).slice(0, 2);
+const latest = sortedArticles.filter((a) => !a.featured).slice(0, 4);
+const hasArticles = sortedArticles.length > 0;
+
+// 信頼性・編集方針の3項目は運営者情報ページと共通（site.config.ts の trustPoints）
+const { trustPoints } = siteConfig;
+---
+
+<BaseLayout>
+  <Hero />
+
+  {/* 比較カテゴリを追加すると表示される */}
+  {categories.some((c) => c.section === 'living') && <CategorySection section="living" />}
+  {categories.some((c) => c.section === 'travel') && <CategorySection section="travel" />}
+
+  <section class="py-12 sm:py-16" aria-labelledby="articles-title">
+    <div class="container-page">
+      <SectionHeading id="articles-title" title="新着・おすすめ記事" en="ARTICLES" icon="sparkle" moreHref="/articles" moreLabel="記事一覧へ" />
+
+      {!hasArticles && <p class="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">記事は準備中です。公開まで少しお待ちください。</p>}
+      <div class="grid gap-4" hidden={!hasArticles}>
+        <!-- おすすめ（大きめ表示） -->
+        <ul class="grid gap-4 sm:grid-cols-2" aria-label="おすすめ記事">
+          {
+            featured.map((a) => (
+              <li>
+                <ArticleCard article={a} />
+              </li>
+            ))
+          }
+        </ul>
+        <!-- 新着（モバイルは横長リスト） -->
+        <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" aria-label="新着記事">
+          {
+            latest.map((a) => (
+              <li>
+                <ArticleCard article={a} layout="horizontal" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <a
+        href={url('/articles')}
+        class="mt-6 flex items-center justify-center gap-1 rounded-xl border border-line py-3 text-sm font-bold text-brand-700 sm:hidden"
+      >
+        記事一覧へ <Icon name="arrowRight" class="size-4" />
+      </a>
+    </div>
+  </section>
+
+  <section class="pb-4" aria-labelledby="trust-title">
+    <div class="container-page">
+      <div class="rounded-2xl border border-line bg-brand-50/50 p-5 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="trust-title" class="text-sm font-bold">当サイトの編集方針</h2>
+          <UpdateInfo />
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-3">
+          {
+            trustPoints.map((p) => (
+              <li class="flex gap-3">
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-white text-brand-700 ring-1 ring-brand-100">
+                  <Icon name={p.icon} class="size-5" />
+                </span>
+                <span>
+                  <span class="block text-sm font-bold">{p.title}</span>
+                  <span class="block text-xs leading-relaxed text-muted">{p.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-right text-xs">
+          <a href={url('/about')} class="font-semibold text-brand-700 hover:underline">運営者情報・編集方針を見る</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

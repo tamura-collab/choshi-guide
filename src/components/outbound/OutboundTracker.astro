@@ -1,0 +1,21 @@
+---
+// 送客計測の初期化。BaseLayout から全ページで読み込む（GA4 タグ本体は GoogleTag.astro で <head> に出力）。
+---
+
+<script>
+  import { PUBLIC_GA4_ID, PUBLIC_LOG_ENDPOINT } from 'astro:env/client';
+  import {
+    beaconTransport,
+    consoleTransport,
+    ga4Transport,
+    initOutboundTracking,
+    memoryTransport,
+    type Transport,
+  } from '@/lib/tracking';
+
+  const transports: Transport[] = [memoryTransport];
+  if (import.meta.env.DEV) transports.push(consoleTransport);
+  if (PUBLIC_GA4_ID) transports.push(ga4Transport);
+  if (PUBLIC_LOG_ENDPOINT) transports.push(beaconTransport(PUBLIC_LOG_ENDPOINT));
+  initOutboundTracking(transports);
+</script>
