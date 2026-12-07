@@ -47,9 +47,9 @@ const image = articleImage(article);
             height="450"
             class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
-        ) : category && (
+        ) : (
           <Icon
-            name={category.icon}
+            name={category?.icon ?? section.icon}
             class:list={[
               'transition-transform duration-300 group-hover:scale-110',
               isLiving ? 'text-living-600/70' : 'text-travel-600/70',
