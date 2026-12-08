@@ -36,6 +36,24 @@ export interface Article {
 // 料金・アクセス等は data/raw/**/curated-*.json の実データと内容を合わせる。
 export const articles: Article[] = [
   {
+    slug: 'choshi-hatsuhinode-2027',
+    title: '【2027年】銚子・犬吠埼の初日の出ガイド｜日の出時刻・見られる場所・駐車場・交通規制・銚子電鉄の元日ダイヤ',
+    excerpt: '山頂・離島を除き日本一早い犬吠埼の初日の出は、2027年1月1日午前6時46分ころ。午前2時〜9時の交通規制、無料駐車場の一覧、着けないときのイオンモール銚子、銚子電鉄の元日特別ダイヤと帰りの注意点まで、銚子市と銚子電鉄の公式情報でまとめました。',
+    section: 'travel',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    readingMinutes: 6,
+    isPr: false,
+    featured: true,
+    tags: ['初日の出', '犬吠埼', '銚子電鉄', 'お正月', '銚子観光'],
+    sources: [
+      { label: '銚子市 2027年 銚子市初日の出インフォメーション', url: 'https://www.city.choshi.chiba.jp/kanko/page110005.html' },
+      { label: '銚子市 2027年 銚子市日本一早い初日の出情報（PDF）', url: 'https://www.city.choshi.chiba.jp/content/000076427.pdf' },
+      { label: '銚子電鉄 2027年1月1日（元日）～3日の特別ダイヤ、年末年始の売店の営業時間について', url: 'https://www.choshi-dentetsu.jp/news/8276/' },
+      { label: '銚子電鉄 2027年1月1日 元日時刻表（PDF）', url: 'https://www.choshi-dentetsu.jp/wp-content/uploads/2026/12/2027%E5%B9%B4%E5%85%83%E6%97%A5-%E9%81%8B%E8%BB%A2%E8%A8%88%E7%94%BB-%E3%81%8A%E5%AE%A2%E6%A7%98%E7%94%A8-2.pdf' },
+    ],
+  },
+  {
     slug: 'choshi-gourmet',
     title: '港町・銚子のグルメ｜入梅いわし・銚子つりきんめ・生まぐろと、旬の魚・おみやげ',
     excerpt: '2025年の水揚量が全国1位だった銚子漁港。脂の乗った入梅いわし、千葉ブランド水産物第1号の銚子つりきんめ、すべて「生」で揚がるマグロ、新しいご当地グルメ「銚子黒アヒージョ焼きそば」、ぬれせんべいなどのおみやげまで、公式情報をもとに紹介します。',
