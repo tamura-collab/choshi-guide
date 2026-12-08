@@ -13,7 +13,8 @@ Astro 7 の静的サイト。**無料で作成・運営する方針**。
 - **広告（アフィリエイト）は掲載していない。** 編集方針にも「広告は掲載していません」と書いている。
   - 広告を始めるときは、`site.config.ts` の `trustPoints`、`/affiliate` ページ（浜松版から復元）、フッターの広告表記、プライバシーポリシーの利用目的をあわせて直す。
   - Vercel の無料プラン（Hobby）は非商用利用に限られる。収益化する前に、Cloudflare Pages など商用利用できる無料ホスティングへ移すことをユーザーに確認する。
-- GA4 の測定 ID は未設定（`PUBLIC_GA4_ID` を設定すると有効になる）。
+- GA4：測定ID `G-CFH4ZCR1JT` を Vercel の環境変数 `PUBLIC_GA4_ID`（Production・Config）に設定済み（2026-12-08）。
+- Search Console：`https://choshi-guide.vercel.app/`（URL プレフィックス）を Google アナリティクスで所有権確認済み（2026-12-08）。確認に使っているため、`GoogleTag.astro` の標準スニペットの形（`gtag('config', 'G-…')` に ID を直接書く）を崩さないこと。
 
 ## 必ず守ること
 - **コミット作成者は `tamura <tamura@omega-cp.com>` にする**（GitHub アカウントに登録されていないアドレスだと Vercel がデプロイを拒否する）。作業前に `git config user.name tamura && git config user.email tamura@omega-cp.com` を実行する。
