@@ -4,7 +4,19 @@
 import { PUBLIC_GA4_ID } from 'astro:env/client';
 import { NOINDEX } from 'astro:env/server';
 
-const id = NOINDEX ? '' : PUBLIC_GA4_ID;
+// 測定ID（G-XXXXXXXX）の形式のときだけ出力する
+const raw = NOINDEX ? '' : PUBLIC_GA4_ID;
+const id = /^G-[A-Z0-9]+$/.test(raw) ? raw : '';
+// Search Console の「Google アナリティクス」による所有権確認は、Google 標準のスニペット
+// （gtag('config', 'G-…') に測定IDが直接書かれた形）を探すため、変数を使わずに ID を埋め込む
+const snippet = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+
+  gtag('config', '${id}');
+`;
 ---
 
 {
@@ -12,16 +24,7 @@ const id = NOINDEX ? '' : PUBLIC_GA4_ID;
     <>
       <!-- Google tag (gtag.js) -->
       <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
-      <script is:inline define:vars={{ id }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          dataLayer.push(arguments);
-        }
-        window.gtag = gtag;
-        gtag('js', new Date());
-
-        gtag('config', id);
-      </script>
+      <script is:inline set:html={snippet} />
     </>
   )
 }
