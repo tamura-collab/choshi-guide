@@ -21,6 +21,8 @@ export interface Article {
   /** PR（広告）を含む記事か。景表法対応として一覧上にも表示する */
   isPr?: boolean;
   featured?: boolean;
+  /** トップの「おすすめ」に最優先で出す（初日の出など時期が決まった記事。時期が過ぎたら外す） */
+  pinned?: boolean;
   /** 記事の根拠にした主な公式情報 */
   sources?: ArticleSource[];
   /** サムネイル・本文冒頭の画像（public/ からのパス）。ファイルがない間はアイコン表示 */
@@ -230,6 +232,7 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     featured: true,
+    pinned: true,
     tags: ['初日の出', '犬吠埼', '銚子電鉄', 'お正月', '銚子観光'],
     sources: [
       { label: '銚子市 2027年 銚子市初日の出インフォメーション', url: 'https://www.city.choshi.chiba.jp/kanko/page110005.html' },

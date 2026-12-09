@@ -11,7 +11,11 @@ import { url } from '@/lib/url';
 import { siteConfig } from '@/config/site.config';
 import UpdateInfo from '@/components/info/UpdateInfo.astro';
 
-const featured = sortedArticles.filter((a) => a.featured).slice(0, 2);
+// pinned の記事（季節の記事など）を先頭に、残りは新しい順
+const featured = sortedArticles
+  .filter((a) => a.featured)
+  .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned))
+  .slice(0, 2);
 const latest = sortedArticles.filter((a) => !a.featured).slice(0, 4);
 const hasArticles = sortedArticles.length > 0;
 

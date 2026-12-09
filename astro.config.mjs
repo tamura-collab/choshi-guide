@@ -3,6 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import seoFiles from './integrations/seo-files.mjs';
+import { articles } from './src/data/articles.ts';
 
 // サイトURLは環境変数で切り替える（ドメイン非依存）。
 //   ローカル:         未設定 → http://localhost:4321
@@ -42,7 +43,16 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [
-    sitemap({ filter: (page) => !SITEMAP_EXCLUDE.some((re) => re.test(page.replace(/\/$/, ''))) }),
+    sitemap({
+      filter: (page) => !SITEMAP_EXCLUDE.some((re) => re.test(page.replace(/\/$/, ''))),
+      // 記事ページには最終更新日（lastmod）を付け、Google に更新を伝える
+      serialize(item) {
+        const slug = item.url.match(/\/articles\/([^/]+)$/)?.[1];
+        const article = slug && articles.find((a) => a.slug === slug);
+        if (article) item.lastmod = article.updatedAt ?? article.publishedAt;
+        return item;
+      },
+    }),
     seoFiles({ noindex }),
   ],
   env: {
