@@ -116,4 +116,4 @@
 - 仲ノ町の**車庫見学は事前応募制**、犬吠駅には**売店とギャラリー**
 - 終点の**外川**で漁師町を歩き、犬吠まで**ひと駅散歩**も
 
-ほかの観光スポットは「[銚子の観光スポットTOP5](/articles/choshi-sightseeing-top5)」、子ども連れの方は「[子どもと楽しむ銚子](/articles/choshi-kids-family)」もご覧ください。
+ほかの観光スポットは「[銚子の観光スポットTOP5](/articles/choshi-sightseeing-top5)」、子ども連れの方は「[子連れで楽しむ銚子観光](/articles/choshi-kids-family)」もご覧ください。

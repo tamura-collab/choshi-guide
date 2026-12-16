@@ -97,11 +97,11 @@ export const articles: Article[] = [
   },
   {
     slug: 'choshi-kids-family',
-    title: '子どもと楽しむ銚子｜磯遊び・海水浴・灯台・小さな水族館・雨の日の過ごし方',
+    title: '子連れで楽しむ銚子観光｜磯遊び・海水浴・灯台・小さな水族館・雨の日の過ごし方',
     excerpt: '磯遊びや海水浴、小学生以下は無料の犬吠埼灯台、世界一ちっちゃな水族館まで。子ども連れで楽しめる銚子の過ごし方と、雨の日の行き先、休業中の施設を公式情報をもとにまとめました。',
     section: 'travel',
     publishedAt: '2026-12-08',
-    updatedAt: '2026-12-08',
+    updatedAt: '2026-12-16',
     readingMinutes: 7,
     isPr: false,
     featured: true,
