@@ -156,7 +156,7 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     featured: false,
-    tags: ['釣り', '趣味', 'ルール', '外川'],
+    tags: ['釣り', '趣味', 'ルール', '外川', '魚'],
     sources: [
       { label: '千葉県 遊漁のルール', url: 'https://www.pref.chiba.lg.jp/suisan/makiesa.html' },
       { label: '千葉県 遊漁に関するQ&A（PDF）', url: 'https://www.pref.chiba.lg.jp/suisan/documents/yugyoqa.pdf' },
@@ -203,7 +203,7 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     featured: false,
-    tags: ['祭り', 'イベント', '花火大会', '季節'],
+    tags: ['祭り', 'イベント', '花火大会', '季節', '入梅いわし'],
     sources: [
       { label: '銚子市観光協会 銚子の歳時記', url: 'https://www.choshikanko.com/feature/%E9%8A%9A%E5%AD%90%E3%81%AE%E6%AD%B3%E6%99%82%E8%A8%98/' },
       { label: '銚子市 犬吠埼の初日の出', url: 'https://www.city.choshi.chiba.jp/kanko/page110005.html' },
@@ -251,7 +251,7 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     featured: false,
-    tags: ['銚子グルメ', '入梅いわし', '銚子つりきんめ', 'まぐろ', 'おみやげ'],
+    tags: ['銚子グルメ', '入梅いわし', '銚子つりきんめ', 'まぐろ', 'おみやげ', '魚'],
     sources: [
       { label: '銚子市 銚子の水産（令和8年4月発行）', url: 'https://www.city.choshi.chiba.jp/content/000075555.pdf' },
       { label: '銚子市観光協会 今が旬！脂が乗った入梅いわし', url: 'https://www.choshikanko.com/feature/%E4%BB%8A%E3%81%8C%E6%97%AC%EF%BC%81%E8%84%82%E3%81%8C%E4%B9%97%E3%81%A3%E3%81%9F%E5%85%A5%E6%A2%85%E3%81%84%E3%82%8F%E3%81%97/' },
@@ -356,3 +356,31 @@ export const sortedArticles = [...articles].sort((a, b) =>
 );
 
 export const formatDate = (iso: string) => iso.replaceAll('-', '.');
+
+// タグの表記ゆれ（「観光」と「銚子観光」など）をそろえて比較する
+const normalizeTag = (tag: string) => tag.replace(/^銚子の?/, '');
+
+/**
+ * 記事末尾の「あわせて読みたい」に出す関連記事。
+ * 共通タグ1つにつき3点、同じセクション（暮らす／訪れる）なら1点で採点し、
+ * 同点は更新日の新しい順。0点の記事は出さない。
+ */
+export function getRelatedArticles(article: Article, limit = 3): Article[] {
+  const tags = new Set((article.tags ?? []).map(normalizeTag));
+  return sortedArticles
+    .filter((a) => a.slug !== article.slug)
+    .map((a) => ({
+      a,
+      score:
+        (a.tags ?? []).map(normalizeTag).filter((t) => tags.has(t)).length * 3 +
+        (a.section === article.section ? 1 : 0),
+    }))
+    .filter(({ score }) => score > 0)
+    .sort(
+      (x, y) =>
+        y.score - x.score ||
+        (y.a.updatedAt ?? y.a.publishedAt).localeCompare(x.a.updatedAt ?? x.a.publishedAt),
+    )
+    .slice(0, limit)
+    .map(({ a }) => a);
+}

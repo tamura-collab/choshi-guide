@@ -4,7 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PrBadge from '@/components/ui/PrBadge.astro';
-import { articles, formatDate, type Article } from '@/data/articles';
+import { articles, formatDate, getRelatedArticles, type Article } from '@/data/articles';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
 import { categories, getCategoryHref, sections } from '@/data/categories';
 import { url } from '@/lib/url';
 import { siteConfig } from '@/config/site.config';
@@ -19,6 +20,7 @@ export const getStaticPaths = (() =>
 const { article } = Astro.props as { article: Article };
 const section = sections[article.section];
 const category = categories.find((c) => c.slug === article.category);
+const related = getRelatedArticles(article);
 
 const body = bodies[`../../data/articles/${article.slug}.md`];
 if (!body) throw new Error(`記事本文がありません: src/data/articles/${article.slug}.md`);
@@ -116,6 +118,22 @@ const jsonLd = {
           <span>{siteConfig.city.shortName}の{category.title}を比較する</span>
           <Icon name="chevronRight" class="size-5 shrink-0" />
         </a>
+      )
+    }
+
+    <!-- 関連記事（共通タグ・同じセクションから自動で選ぶ） -->
+    {
+      related.length > 0 && (
+        <section class="mt-12" aria-labelledby="related-title">
+          <h2 id="related-title" class="text-lg font-bold">あわせて読みたい</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {related.map((a) => (
+              <li>
+                <ArticleCard article={a} layout="horizontal" />
+              </li>
+            ))}
+          </ul>
+        </section>
       )
     }
   </article>
