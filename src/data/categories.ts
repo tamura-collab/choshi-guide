@@ -94,7 +94,7 @@ export const sections: Record<SectionKey, Section> = {
     label: '暮らす',
     labelEn: 'LIVING',
     href: '/living',
-    lead: 'まちの基礎知識から買い物・医療・防災まで。銚子での暮らしに役立つ情報を、公式情報をもとにまとめます。',
+    lead: 'まちの基礎知識から移住・子育ての支援制度、釣りや祭りまで。銚子での暮らしに役立つ情報を、公式情報をもとにまとめます。',
     icon: 'home',
   },
   travel: {
