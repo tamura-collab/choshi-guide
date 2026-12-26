@@ -56,7 +56,8 @@ const websiteJsonLd = isHome
           '@type': 'WebSite',
           '@id': `${homeUrl}#website`,
           name: siteConfig.siteName,
-          alternateName: ['choshi-guide', `${siteConfig.siteName} | ${city.name}の暮らしとおでかけガイド`],
+          // 別名は短い呼び名だけにする（ドメイン名などを入れると、それがサイト名として表示されることがある）
+          alternateName: ['銚子ガイド'],
           url: homeUrl,
           inLanguage: 'ja',
           description: siteConfig.description,
@@ -75,7 +76,7 @@ const websiteJsonLd = isHome
           '@id': `${homeUrl}#organization`,
           name: siteConfig.siteName,
           url: homeUrl,
-          logo: absolute(url('/favicon.svg')),
+          logo: absolute(url('/logo-512.png')),
           description: `${city.prefecture}${city.name}の観光と暮らしの情報を、公式情報をもとに紹介する地域メディアの編集部`,
           areaServed: areaPlace(),
         },
@@ -97,7 +98,10 @@ const websiteJsonLd = isHome
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.ico')} sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={url('/favicon-96x96.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <!-- Open Graph -->
