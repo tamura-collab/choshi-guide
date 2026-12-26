@@ -34,7 +34,8 @@ npm run dev        # http://localhost:4321
 | `npm run build` | `dist/` に静的ファイルを出力 |
 | `npm run preview` | ビルド結果をローカルで確認 |
 | `npm run check` | 型チェック（astro check） |
-| `npm run verify` | データ検証 + 型チェック + ビルド（デプロイ前の最終確認） |
+| `npm run review:check` | 期限付き情報（`articles.ts` の `reviewBy`）の見直し日を過ぎていないか確認。過ぎていればエラー |
+| `npm run verify` | データ検証 + 期限付き情報の確認 + 型チェック + ビルド（デプロイ前の最終確認） |
 | `npm run data:build` | 生データを正規化・地域文脈付与・検証して `src/data/*.json` を生成（`-- --check` で検証のみ） |
 
 ## ページ構成

@@ -32,6 +32,19 @@ export interface Article {
   imageCredit?: ArticleSource;
   /** 記事のタグ（関連記事・タグ一覧用） */
   tags?: string[];
+  /**
+   * 期限付き情報の見直し予定（期間限定のイベント・申請期限・休業中の施設・「2026年は〜」など）。
+   * date（YYYY-MM-DD、日本時間）になると npm run verify がエラーになり、週1回の GitHub Actions が issue で知らせる。
+   * 見直しが済んだら、記事を直したうえで項目を消すか、日付を次の見直し時期に進める。
+   */
+  reviewBy?: ArticleReview[];
+}
+
+export interface ArticleReview {
+  /** この日になったら見直す（期限の翌日などを入れる） */
+  date: string;
+  /** 見直す内容（何を確認して、どこを直すか） */
+  what: string;
 }
 
 // 記事のメタデータ。本文は src/data/articles/<slug>.md に置き、記事ページで読み込む。
@@ -48,6 +61,11 @@ export const articles: Article[] = [
     isPr: false,
     featured: true,
     tags: ['銚子電鉄', '観光', 'ぬれ煎餅', '鉄道'],
+    reviewBy: [
+      { date: '2027-01-16', what: '2002形のクラウドファンディング（2027年1月15日まで）の記述を、結果に合わせて更新する' },
+      { date: '2027-02-27', what: 'アマガミSSコラボ（2027年2月26日まで）の記述を更新する' },
+      { date: '2027-04-01', what: '犬吠駅の手焼き体験の休止、外川駅の売店の休業など「2026年12月時点」の情報が変わっていないか確認する' },
+    ],
     sources: [
       { label: '銚子電鉄 運賃', url: 'https://www.choshi-dentetsu.jp/fare/' },
       { label: '銚子電鉄 時刻表', url: 'https://www.choshi-dentetsu.jp/timetable/' },
@@ -81,6 +99,10 @@ export const articles: Article[] = [
     isPr: false,
     featured: false,
     tags: ['アニメ', 'ロケ地', '銚子電鉄', '観光'],
+    reviewBy: [
+      { date: '2027-02-27', what: '『アマガミSS』×銚子電鉄のコラボ（2027年2月26日まで）が終わったので、本文と「よくある質問」を更新する' },
+      { date: '2027-02-01', what: '銚子ポートタワーの休業（2026年12月時点）が続いているか確認する' },
+    ],
     sources: [
       { label: '銚子電鉄 『アマガミSSシリーズ』×銚子電気鉄道 in 銚子 2026', url: 'https://www.choshi-dentetsu.jp/news/8228/' },
       { label: '銚子市観光協会 アマガミSS', url: 'https://www.choshikanko.com/info/0178/' },
@@ -106,6 +128,10 @@ export const articles: Article[] = [
     isPr: false,
     featured: true,
     tags: ['子連れ', '家族', '観光', '海水浴'],
+    reviewBy: [
+      { date: '2027-02-01', what: '銚子ポートタワー・テラステラスの休館（2026年12月時点）が続いているか確認する' },
+      { date: '2027-06-15', what: '2027年の海水浴場の開設期間の発表を確認し、「2026年は〜」「2027年は未発表」の記述を更新する' },
+    ],
     sources: [
       { label: '銚子市観光協会 磯あそびでおもしろ発見！', url: 'https://www.choshikanko.com/feature/%E7%A3%AF%E3%81%82%E3%81%9D%E3%81%B3%E3%81%A7%E3%81%8A%E3%82%82%E3%81%97%E3%82%8D%E7%99%BA%E8%A6%8B%EF%BC%81/' },
       { label: '銚子市観光協会 銚子の海で泳ごう・遊ぼう', url: 'https://www.choshikanko.com/feature/%E9%8A%9A%E5%AD%90%E3%81%AE%E6%B5%B7%E3%81%A7%E6%B3%B3%E3%81%94%E3%81%86%E3%83%BB%E9%81%8A%E3%81%BC%E3%81%86/' },
@@ -138,6 +164,9 @@ export const articles: Article[] = [
     isPr: false,
     featured: false,
     tags: ['温泉', '宿泊', '犬吠埼', '観光'],
+    reviewBy: [
+      { date: '2027-06-01', what: '日帰り入浴ができる宿・料金・休業中の宿を、銚子市観光協会の最新の案内で確認する' },
+    ],
     sources: [
       { label: '銚子市観光協会 犬吠埼温泉郷', url: 'https://www.choshikanko.com/kankoDB/0143/' },
       { label: '銚子市観光協会 宿泊施設', url: 'https://www.choshikanko.com/category/yado/' },
@@ -157,6 +186,9 @@ export const articles: Article[] = [
     isPr: false,
     featured: false,
     tags: ['釣り', '趣味', 'ルール', '外川', '魚'],
+    reviewBy: [
+      { date: '2027-06-01', what: '千葉県の遊漁のルール（漁業権の対象・禁止漁具など）に改正がないか確認する' },
+    ],
     sources: [
       { label: '千葉県 遊漁のルール', url: 'https://www.pref.chiba.lg.jp/suisan/makiesa.html' },
       { label: '千葉県 遊漁に関するQ&A（PDF）', url: 'https://www.pref.chiba.lg.jp/suisan/documents/yugyoqa.pdf' },
@@ -177,6 +209,10 @@ export const articles: Article[] = [
     isPr: false,
     featured: true,
     tags: ['移住', '子育て', '空き家', '支援制度'],
+    reviewBy: [
+      { date: '2027-02-27', what: '移住支援金の令和8年度の申請期限（2027年2月26日）が過ぎたので、記述を更新する' },
+      { date: '2027-04-01', what: '令和9年度（2027年度）の支援制度（移住支援金・空き家リフォーム補助・子育て支援・結婚新生活支援）に合わせて全体を更新する' },
+    ],
     sources: [
       { label: '銚子市 移住・定住', url: 'https://www.city.choshi.chiba.jp/shisei/index0480.html' },
       { label: '銚子市 移住定住促進', url: 'https://www.city.choshi.chiba.jp/shisei/page020310.html' },
@@ -204,6 +240,12 @@ export const articles: Article[] = [
     isPr: false,
     featured: false,
     tags: ['祭り', 'イベント', '花火大会', '季節', '入梅いわし'],
+    reviewBy: [
+      { date: '2027-01-30', what: '銚子駅前イルミネーション（2027年1月29日まで）の記述を、次回の案内に合わせて更新する' },
+      { date: '2027-05-01', what: '2027年の入梅いわし祭・入梅いわしキャンペーンの発表を確認し、「2026年は〜」の記述を更新する' },
+      { date: '2027-07-01', what: '2027年の銚子みなとまつり（花火大会）の日程の発表を確認し、「2026年は〜」の記述を更新する' },
+      { date: '2027-10-15', what: '2027年の銚子黒潮よさこい祭り・銚子水産まつりの日程を確認し、記述を更新する' },
+    ],
     sources: [
       { label: '銚子市観光協会 銚子の歳時記', url: 'https://www.choshikanko.com/feature/%E9%8A%9A%E5%AD%90%E3%81%AE%E6%AD%B3%E6%99%82%E8%A8%98/' },
       { label: '銚子市 犬吠埼の初日の出', url: 'https://www.city.choshi.chiba.jp/kanko/page110005.html' },
@@ -234,6 +276,10 @@ export const articles: Article[] = [
     featured: true,
     pinned: true,
     tags: ['初日の出', '犬吠埼', '銚子電鉄', 'お正月', '銚子観光'],
+    reviewBy: [
+      { date: '2027-01-02', what: '元日が過ぎたら、pinned: true を外してトップの固定をやめる。記事は「2028年版は年末に更新」の形に整える' },
+      { date: '2027-11-15', what: '2028年の初日の出情報（銚子市の初日の出インフォメーション・銚子電鉄の元日ダイヤ）が出ていれば、記事を2028年版に更新する' },
+    ],
     sources: [
       { label: '銚子市 2027年 銚子市初日の出インフォメーション', url: 'https://www.city.choshi.chiba.jp/kanko/page110005.html' },
       { label: '銚子市 2027年 銚子市日本一早い初日の出情報（PDF）', url: 'https://www.city.choshi.chiba.jp/content/000076427.pdf' },
@@ -254,6 +300,9 @@ export const articles: Article[] = [
     isPr: false,
     featured: false,
     tags: ['銚子グルメ', '入梅いわし', '銚子つりきんめ', 'まぐろ', 'おみやげ', '魚'],
+    reviewBy: [
+      { date: '2027-05-01', what: '2027年の入梅いわし祭の開催・中止の発表を確認する（2026年は中止）' },
+    ],
     sources: [
       { label: '銚子市 銚子の水産（令和8年4月発行）', url: 'https://www.city.choshi.chiba.jp/content/000075555.pdf' },
       { label: '銚子市観光協会 今が旬！脂が乗った入梅いわし', url: 'https://www.choshikanko.com/feature/%E4%BB%8A%E3%81%8C%E6%97%AC%EF%BC%81%E8%84%82%E3%81%8C%E4%B9%97%E3%81%A3%E3%81%9F%E5%85%A5%E6%A2%85%E3%81%84%E3%82%8F%E3%81%97/' },
@@ -285,6 +334,9 @@ export const articles: Article[] = [
     isPr: false,
     featured: true,
     tags: ['アクセス', '特急しおさい', '高速バス', '銚子電鉄', '銚子観光'],
+    reviewBy: [
+      { date: '2027-03-20', what: 'JR（特急しおさい）と高速バスのダイヤ改正の有無を確認し、所要時間・犬吠埼行きの時刻（2026年3月改正）を更新する' },
+    ],
     sources: [
       { label: '銚子市観光協会 アクセス', url: 'https://www.choshikanko.com/access/' },
       { label: '京成バス 高速バス 東京〜銚子（大栄・旭ルート）', url: 'https://www.keiseibus.co.jp/express-bus/90407-2/' },
@@ -306,6 +358,9 @@ export const articles: Article[] = [
     isPr: false,
     featured: true,
     tags: ['銚子観光', '犬吠埼灯台', '屏風ケ浦', '銚子電鉄', '初日の出'],
+    reviewBy: [
+      { date: '2027-02-01', what: '銚子ポートタワーの休業（2026年12月時点）と、外川駅の窓口・売店の営業状況を確認する' },
+    ],
     sources: [
       { label: '燈光会 犬吠埼灯台', url: 'https://www.tokokai.org/tourlight/tourlight03/' },
       { label: '海上保安庁 銚子海上保安部 犬吠埼灯台', url: 'https://www.kaiho.mlit.go.jp/03kanku/choshi/page_aton/aton_inubosaki.html' },
@@ -337,6 +392,10 @@ export const articles: Article[] = [
     isPr: false,
     featured: false,
     tags: ['銚子の基礎知識', '気候', '銚子漁港', '醤油', '銚子暮らし'],
+    reviewBy: [
+      { date: '2027-02-01', what: '2026年の銚子漁港の水揚量が発表されていれば、全国順位とあわせて更新する' },
+      { date: '2027-06-01', what: '人口（2026年12月1日現在）を最新の住民基本台帳の数に更新する' },
+    ],
     sources: [
       { label: '銚子市 市の概要', url: 'https://www.city.choshi.chiba.jp/shisei/page010101.html' },
       { label: '銚子市 銚子の日本一・魅力', url: 'https://www.city.choshi.chiba.jp/shisei/page110081.html' },
