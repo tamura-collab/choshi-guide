@@ -5,6 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import seoFiles from './integrations/seo-files.mjs';
 import { articles } from './src/data/articles.ts';
 
+// トップページ自体（デザイン・アイコン・サイト名の設定）を変えた日。変えたら更新する
+const HOME_UPDATED_AT = '2026-12-26';
+
 // サイトURLは環境変数で切り替える（ドメイン非依存）。
 //   ローカル:         未設定 → http://localhost:4321
 //   Vercel / Netlify: SITE_URL 未設定なら各サービスの本番URL（VERCEL_PROJECT_PRODUCTION_URL / URL）を利用
@@ -50,6 +53,13 @@ export default defineConfig({
         const slug = item.url.match(/\/articles\/([^/]+)$/)?.[1];
         const article = slug && articles.find((a) => a.slug === slug);
         if (article) item.lastmod = article.updatedAt ?? article.publishedAt;
+        // トップ・一覧ページは、記事の最新の更新日（トップのデザインやアイコンを変えた日の方が新しければ、その日）
+        if (/^https?:\/\/[^/]+\/(articles|travel|living)?\/?$/.test(item.url)) {
+          const section = item.url.match(/\/(travel|living)\/?$/)?.[1];
+          const dates = articles.filter((a) => !section || a.section === section).map((a) => a.updatedAt ?? a.publishedAt);
+          if (!/\/(articles|travel|living)\/?$/.test(item.url)) dates.push(HOME_UPDATED_AT);
+          item.lastmod = dates.sort().at(-1);
+        }
         return item;
       },
     }),
