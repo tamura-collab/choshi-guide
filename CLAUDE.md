@@ -17,6 +17,7 @@ Astro 7 の静的サイト。**無料で作成・運営する方針**。
 - Search Console：`https://choshi-guide.vercel.app/`（URL プレフィックス）を Google アナリティクスで所有権確認済み（2026-12-08）。確認に使っているため、`GoogleTag.astro` の標準スニペットの形（`gtag('config', 'G-…')` に ID を直接書く）を崩さないこと。
 
 - インデックス登録（2026-12-09）：新しいプロパティのため、URL 検査のリクエストは「1日の割り当て量を超えています」で通らない状態が続いている。サイトマップは「成功」。対策として、初日の出ガイドをトップの「おすすめ」に固定し（`articles.ts` の `pinned: true`。**2027年1月に入ったら外す**）、浜松ガイドのフッターに姉妹サイトとしてこのサイトへのリンクを追加した。2026-12-11、初日の出ガイドのインデックス登録リクエストが通った。
+- サイト名・アイコン（2026-12-26）：Google の検索結果でサイト名が「Vercel」、アイコンが浜松版と同じ「M」と表示されていたため、ファビコンを灯台のデザインに変更し、WebSite の alternateName を「銚子ガイド」だけにした。トップページ自体（デザイン・アイコン・サイト名の設定）を変えたときは、`astro.config.mjs` の `HOME_UPDATED_AT` を更新する（サイトマップのトップの lastmod になる）。
 
 ## 必ず守ること
 - **コミット作成者は `tamura <tamura@omega-cp.com>` にする**（GitHub アカウントに登録されていないアドレスだと Vercel がデプロイを拒否する）。作業前に `git config user.name tamura && git config user.email tamura@omega-cp.com` を実行する。
