@@ -22,7 +22,7 @@ Astro 7 の静的サイト。**無料で作成・運営する方針**。
 - 期限付き情報（2026-12-26）：期間限定のイベント・申請期限・休業中の施設・「2026年は〜」などは、`articles.ts` の各記事の `reviewBy` に「見直す日」と「見直す内容」を登録する。見直す日になると `npm run verify`（`npm run review:check`）がエラーになり、週1回の GitHub Actions（`.github/workflows/review-dates.yml`）が issue を作る。見直しが済んだら、記事を直したうえで項目を消すか日付を進める。新しい記事に期限のある情報を書いたら、必ず登録する。
 
 ## 必ず守ること
-- **コミット作成者は `tamura <tamura@omega-cp.com>` にする**（GitHub アカウントに登録されていないアドレスだと Vercel がデプロイを拒否する）。作業前に `git config user.name tamura && git config user.email tamura@omega-cp.com` を実行する。
+- **コミット作成者は `tamura <311263411+tamura-collab@users.noreply.github.com>`（GitHub の非公開用アドレス）にする**（2026-12-29 から。公開リポジトリのため、個人のメールアドレスをコミットに残さない。GitHub アカウントにひも付いたアドレスなので Vercel のデプロイも通る。登録されていないアドレスだと Vercel がデプロイを拒否する）。作業前に `git config user.name tamura && git config user.email 311263411+tamura-collab@users.noreply.github.com` を実行する。
 - 作業の前に `git pull` を実行する。ブランチは `main` だけで、直接 push する。
 - 完了の条件は、`npm run verify` のエラー・警告・ヒントがすべて0件であること。そのうえでコミットし、`main` に push する。
 - **事実確認を厳格に行う。** 公式情報（銚子市・千葉県・施設・交通事業者の公式サイト）で確認し、記事の `sources` に確認元を載せる。人口・料金・所要時間・営業時間は推測で書かない。
